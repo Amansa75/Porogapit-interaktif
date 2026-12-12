@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>Porogapit Interaktif - 12 Level (500 Soal)</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg-main: #0b0f17;
+      --bg-surface: #131824;
+      --bg-card: #181f2e;
+      --bg-board: #231e16;
+      --border-subtle: #273043;
+      --border-gold: #786028;
+      --gold: #e5b84b;
+      --gold-dim: rgba(229, 184, 75, 0.14);
+      --green: #10b981;
+      --green-dim: rgba(16, 185, 129, 0.18);
+      --red: #ef4444;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #06090e;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 72px;
+    }
+
+    /* Top App Bar */
+    .topbar {
+      padding: 16px 16px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(11, 15, 23, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2d2412, #181f2e);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--gold);
+      display: block;
+    }
+
+    .badge-total {
+      background: var(--gold-dim);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 20px;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      padding: 16px;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeIn 0.2s ease;
+    }
+    .view.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HOME VIEW */
+    .hero-card {
+      background: linear-gradient(145deg, #1b2234, #141926);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-stat {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #0b0f17;
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #b88c28, var(--gold));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #f0c75e, #cfa032);
+      color: #0b0f17;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .section-header h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .level-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: 0.15s;
+    }
+
+    .level-item:active { transform: scale(0.98); border-color: var(--gold); }
+
+    .level-item.manual-card {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(229,184,75,0.12), rgba(24,31,46,0.9));
+      border-color: var(--border-gold);
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .lv-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lv-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .lv-count {
+      font-size: 11px;
+      background: #0b0f17;
+      padding: 2px 7px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .lv-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* MANUAL ADD VIEW */
+    .card-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-box h2 {
+      font-size: 15px;
+      color: var(--gold);
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .field input {
+      width: 100%;
+      background: #0b0f17;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--gold);
+    }
+
+    .manual-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b0f17;
+      border: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .manual-list-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-xs {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .btn-xs.gold {
+      background: var(--gold);
+      color: #0b0f17;
+      border-color: var(--gold);
+    }
+
+    /* PRACTICE VIEW (MATCHING SCREENSHOT LAYOUT) */
+    .top-selectors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .select-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      letter-spacing: 0.4px;
+    }
+
+    .select-group select {
+      width: 100%;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .problem-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding: 2px 2px;
+    }
+
+    .problem-meta strong {
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    .problem-meta span {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .step-pills {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .pill {
+      flex: 1;
+      text-align: center;
+      padding: 8px 2px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      transition: 0.15s;
+    }
+
+    .pill.active-bagi {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--green);
+      color: #6ee7b7;
+    }
+
+    .pill.active-kali, .pill.active-kurang, .pill.active-turun {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Full-width progress bar aligned with board */
+    .full-progress-box {
+      width: 100%;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* Porogapit Board */
+    .board-container {
+      width: 100%;
+      min-height: 235px;
+      background: var(--bg-board);
+      border: 1px solid #594726;
+      border-radius: 14px;
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .pg-table {
+      border-collapse: collapse;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .pg-table td {
+      width: 34px;
+      height: 38px;
+      text-align: center;
+      vertical-align: middle;
+      position: relative;
+    }
+
+    /* Indonesian Porogapit Bracket */
+    .pg-table td.pg-top {
+      border-top: 2px solid #94a3b8;
+    }
+    .pg-table td.pg-bracket {
+      border-left: 2px solid #94a3b8;
+      border-top-left-radius: 10px;
+    }
+    .pg-table td.pg-subline {
+      border-bottom: 2px solid #64748b;
+    }
+    .pg-minus {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .cell-box {
+      width: 30px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1.5px solid #475569;
+      background: rgba(11, 15, 23, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      font-size: 18px;
+      transition: 0.15s;
+    }
+
+    .cell-box.active {
+      border-color: var(--gold);
+      background: rgba(229, 184, 75, 0.16);
+      box-shadow: 0 0 10px rgba(229, 184, 75, 0.35);
+      color: var(--gold);
+    }
+
+    .cell-box.filled {
+      border-color: var(--green);
+      background: var(--green-dim);
+      color: #6ee7b7;
+    }
+
+    .cell-box.error {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.25);
+      animation: shake 0.25s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
+
+    /* Post-solve Explanation */
+    .solve-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .solve-panel.visible { display: flex; }
+
+    .btn-explain {
+      width: 100%;
+      background: var(--green-dim);
+      border: 1px solid var(--green);
+      color: #6ee7b7;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .explain-card {
+      display: none;
+      background: #111622;
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--green);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #e2e8f0;
+    }
+    .explain-card.open { display: block; }
+
+    /* Elevated 5x2 Keypad */
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .num-key {
+      background: linear-gradient(180deg, #1d2536, #131824);
+      border: 1px solid #2e384d;
+      border-bottom: 3px solid #090c12;
+      border-radius: 10px;
+      padding: 12px 0;
+      color: var(--text-main);
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .num-key:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Bottom Action Buttons */
+    .bottom-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 11px;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ctrl-btn.gold-outline {
+      border-color: var(--border-gold);
+      color: var(--gold);
+      background: rgba(229, 184, 75, 0.08);
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: #0e131e;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 0;
+      z-index: 30;
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 0;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      color: var(--gold);
+    }
+
+    .nav-tab span.ico {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">&divide;</div>
+      <div class="brand-text">
+        <h1>Porogapit Interaktif</h1>
+        <span>12 Level &bull; 500 Soal</span>
+      </div>
+    </div>
+    <div id="top-badge" class="badge-total">0 / 500</div>
+  </header>
+
+  <!-- VIEW 1: BERANDA -->
+  <main id="view-home" class="view active">
+    <div class="hero-card">
+      <div class="hero-top">
+        <div>
+          <div class="hero-title">Progres Belajar Keseluruhan</div>
+          <div id="home-stat-text" class="hero-stat">0 / 500 Soal</div>
+        </div>
+        <div id="home-percent" style="font-size:18px;font-weight:800;color:var(--green)">0%</div>
+      </div>
+      <div class="progress-track">
+        <div id="home-progress-bar" class="progress-fill"></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="resumeLastProblem()">Mulai Latihan</button>
+        <button class="btn-secondary" onclick="switchView('manual')">+ Soal Manual</button>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2>Daftar Level Materi</h2>
+      <span style="font-size:11px;color:var(--gold)">Pilih untuk berlatih</span>
+    </div>
+
+    <div id="levels-grid" class="levels-grid"></div>
+  </main>
+
+  <!-- VIEW 2: TAMBAH SOAL MANUAL -->
+  <main id="view-manual" class="view">
+    <div class="card-box">
+      <h2>Buat Soal Porogapit Mandiri</h2>
+      <p style="font-size:12px;color:var(--text-muted);line-height:1.4">
+        Masukkan bilangan yang akan dibagi dan pembaginya. Soal otomatis masuk ke kategori <b>Soal Manual</b> dan siap dikerjakan.
+      </p>
+      <div class="input-row">
+        <div class="field">
+          <label>Bilangan Dibagi</label>
+          <input type="number" id="manual-a" placeholder="Misal: 144" min="1" max="99999" />
+        </div>
+        <div class="field">
+          <label>Pembagi</label>
+          <input type="number" id="manual-b" placeholder="Misal: 6" min="1" max="999" />
+        </div>
+      </div>
+      <button class="btn-primary" onclick="handleAddAndPractice()">Tambah &amp; Kerjakan Sekarang</button>
+    </div>
+
+    <div class="card-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="font-size:14px">Soal Manual Tersimpan</h2>
+        <span id="manual-count-badge" style="font-size:11px;color:var(--text-muted)">0 soal</span>
+      </div>
+      <div id="manual-list-container" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+  </main>
+
+  <!-- VIEW 3: HALAMAN LATIHAN -->
+  <main id="view-practice" class="view">
+    <div class="top-selectors">
+      <div class="select-group">
+        <label>PILIH LEVEL</label>
+        <select id="select-level" onchange="onLevelSelect(this.value)"></select>
+      </div>
+      <div class="select-group">
+        <label>PILIH SOAL</label>
+        <select id="select-problem" onchange="onProblemSelect(this.value)"></select>
+      </div>
+    </div>
+
+    <div class="problem-meta">
+      <strong id="meta-title">Soal #1: 44 &divide; 2</strong>
+      <span id="meta-desc">2 digit &divide; 1 digit</span>
+    </div>
+
+    <div class="step-pills">
+      <div id="pill-bagi" class="pill">BAGI</div>
+      <div id="pill-kali" class="pill">KALI</div>
+      <div id="pill-kurang" class="pill">KURANG</div>
+      <div id="pill-turun" class="pill">TURUNKAN</div>
+    </div>
+
+    <div id="practice-progress-bar" class="full-progress-box">
+      Selesai: 0/500 soal
+    </div>
+
+    <div id="porogapit-board" class="board-container"></div>
+
+    <div id="solve-panel" class="solve-panel">
+      <button class="btn-explain" onclick="toggleExplainCard()">
+        Lihat Penjelasan Langkah Penyelesaian
+      </button>
+      <div id="explain-card" class="explain-card"></div>
+    </div>
+
+    <div class="keypad-grid">
+      <button class="num-key" onclick="handleKeypad(1)">1</button>
+      <button class="num-key" onclick="handleKeypad(2)">2</button>
+      <button class="num-key" onclick="handleKeypad(3)">3</button>
+      <button class="num-key" onclick="handleKeypad(4)">4</button>
+      <button class="num-key" onclick="handleKeypad(5)">5</button>
+      <button class="num-key" onclick="handleKeypad(6)">6</button>
+      <button class="num-key" onclick="handleKeypad(7)">7</button>
+      <button class="num-key" onclick="handleKeypad(8)">8</button>
+      <button class="num-key" onclick="handleKeypad(9)">9</button>
+      <button class="num-key" onclick="handleKeypad(0)">0</button>
+    </div>
+
+    <div class="bottom-controls">
+      <button class="ctrl-btn" onclick="goPrevProblem()">Sebelumnya</button>
+      <button class="ctrl-btn" onclick="restartProblem()">Ulang Soal</button>
+      <button class="ctrl-btn gold-outline" onclick="goNextProblem()">Selanjutnya</button>
+      <button class="ctrl-btn" onclick="undoLastStep()">Hapus Isian</button>
+    </div>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button id="nav-home" class="nav-tab active" onclick="switchView('home')">
+      <span class="ico">&#8962;</span>
+      <span>Beranda</span>
+    </button>
+    <button id="nav-practice" class="nav-tab" onclick="switchView('practice')">
+      <span class="ico">&#9998;</span>
+      <span>Latihan</span>
+    </button>
+    <button id="nav-manual" class="nav-tab" onclick="switchView('manual')">
+      <span class="ico">&#43;</span>
+      <span>Tambah Soal</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+const LEVEL_CONFIG = [
+  { id: 1, name: "Level 1", desc: "2 digit ÷ 1 digit • tiap digit langsung habis", count: 40, minA: 22, maxA: 96, minB: 2, maxB: 4, exact: true },
+  { id: 2, name: "Level 2", desc: "2 digit ÷ 1 digit • bersisa", count: 40, minA: 23, maxA: 99, minB: 2, maxB: 9, exact: false },
+  { id: 3, name: "Level 3", desc: "3 digit ÷ 1 digit • habis dibagi", count: 45, minA: 124, maxA: 488, minB: 2, maxB: 4, exact: true },
+  { id: 4, name: "Level 4", desc: "3 digit ÷ 1 digit • puluhan pinjam", count: 45, minA: 135, maxA: 895, minB: 3, maxB: 9, exact: true },
+  { id: 5, name: "Level 5", desc: "3 digit ÷ 1 digit • bersisa", count: 45, minA: 118, maxA: 995, minB: 3, maxB: 9, exact: false },
+  { id: 6, name: "Level 6", desc: "3 digit ÷ puluhan • habis", count: 40, minA: 120, maxA: 960, minB: 10, maxB: 30, exact: true },
+  { id: 7, name: "Level 7", desc: "3 digit ÷ 2 digit • habis dibagi", count: 40, minA: 144, maxA: 984, minB: 12, maxB: 24, exact: true },
+  { id: 8, name: "Level 8", desc: "3 digit ÷ 2 digit • bersisa", count: 40, minA: 155, maxA: 999, minB: 12, maxB: 35, exact: false },
+  { id: 9, name: "Level 9", desc: "4 digit ÷ 1 digit • habis dibagi", count: 45, minA: 1248, maxA: 8964, minB: 2, maxB: 9, exact: true },
+  { id: 10, name: "Level 10", desc: "4 digit ÷ 1 digit • bersisa", count: 40, minA: 1125, maxA: 9875, minB: 3, maxB: 9, exact: false },
+  { id: 11, name: "Level 11", desc: "4 digit ÷ 2 digit • habis dibagi", count: 40, minA: 1200, maxA: 9600, minB: 12, maxB: 45, exact: true },
+  { id: 12, name: "Level 12", desc: "4 digit ÷ 2 digit • tantangan akhir", count: 40, minA: 1350, maxA: 9999, minB: 15, maxB: 65, exact: false }
+];
+
+function createProblemBank() {
+  const bank = {};
+  let seed = 108;
+  const nextRand = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+
+  LEVEL_CONFIG.forEach(lv => {
+    bank[lv.id] = [];
+    if (lv.id === 1) bank[lv.id].push({ a: 44, b: 2 });
+    while (bank[lv.id].length < lv.count) {
+      let b = Math.floor(nextRand() * (lv.maxB - lv.minB + 1)) + lv.minB;
+      let a = Math.floor(nextRand() * (lv.maxA - lv.minA + 1)) + lv.minA;
+      if (lv.exact) {
+        a = Math.max(b * 2, Math.floor(a / b) * b);
+      } else if (a % b === 0) {
+        a += 1;
+      }
+      bank[lv.id].push({ a, b });
+    }
+  });
+  return bank;
+}
+
+const BANK = createProblemBank();
+let manualList = JSON.parse(localStorage.getItem("pg_manual_v2") || "[]");
+let completedSet = new Set(JSON.parse(localStorage.getItem("pg_done_v2") || "[]"));
+
+let activeLevel = 1; // 0 = Soal Manual
+let activeIndex = 0;
+let stepItems = [];
+let stepCursor = 0;
+let explainHtml = "";
+
+function persistData() {
+  localStorage.setItem("pg_manual_v2", JSON.stringify(manualList));
+  localStorage.setItem("pg_done_v2", JSON.stringify([...completedSet]));
+}
+
+function getTotalCompleted() {
+  return [...completedSet].filter(id => !id.startsWith("0-")).length;
+}
+
+function switchView(viewName) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+  document.getElementById("view-" + viewName).classList.add("active");
+  document.getElementById("nav-" + viewName).classList.add("active");
+
+  if (viewName === "home") renderHomeView();
+  if (viewName === "manual") renderManualView();
+  if (viewName === "practice") {
+    populateDropdowns();
+    renderPracticeProblem();
+  }
+}
+
+function renderHomeView() {
+  const done = getTotalCompleted();
+  const pct = Math.round((done / 500) * 100);
+  document.getElementById("top-badge").innerText = `${done} / 500`;
+  document.getElementById("home-stat-text").innerText = `${done} / 500 Soal`;
+  document.getElementById("home-percent").innerText = `${pct}%`;
+  document.getElementById("home-progress-bar").style.width = `${pct}%`;
+
+  const grid = document.getElementById("levels-grid");
+  grid.innerHTML = "";
+
+  const mCard = document.createElement("div");
+  mCard.className = "level-item manual-card";
+  mCard.innerHTML = `
+    <div>
+      <div class="lv-name">&#9733; Soal Manual</div>
+      <div class="lv-desc">Soal buatan sendiri tersimpan permanen di perangkat</div>
+    </div>
+    <span class="lv-count">${manualList.length} soal</span>
+  `;
+  mCard.onclick = () => {
+    if (manualList.length > 0) {
+      startPractice(0, 0);
+    } else {
+      switchView("manual");
+    }
+  };
+  grid.appendChild(mCard);
+
+  LEVEL_CONFIG.forEach(lv => {
+    const lvDone = [...completedSet].filter(k => k.startsWith(lv.id + "-")).length;
+    const item = document.createElement("div");
+    item.className = "level-item";
+    item.innerHTML = `
+      <div class="lv-head">
+        <span class="lv-name">${lv.name}</span>
+        <span class="lv-count">${lvDone}/${lv.count}</span>
+      </div>
+      <div class="lv-desc">${lv.desc}</div>
+    `;
+    item.onclick = () => startPractice(lv.id, 0);
+    grid.appendChild(item);
+  });
+}
+
+function renderManualView() {
+  document.getElementById("manual-count-badge").innerText = `${manualList.length} soal`;
+  const container = document.getElementById("manual-list-container");
+  if (manualList.length === 0) {
+    container.innerHTML = `<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:12px">Belum ada soal manual ditambahkan.</div>`;
+    return;
+  }
+  container.innerHTML = manualList.map((item, idx) => `
+    <div class="manual-list-item">
+      <span style="font-size:13px"><b>Soal #${idx + 1}:</b> ${item.a} &divide; ${item.b}</span>
+      <div class="manual-list-actions">
+        <button class="btn-xs gold" onclick="startPractice(0, ${idx})">Kerjakan</button>
+        <button class="btn-xs" onclick="removeManualItem(${idx})">Hapus</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function handleAddAndPractice() {
+  const aVal = parseInt(document.getElementById("manual-a").value, 10);
+  const bVal = parseInt(document.getElementById("manual-b").value, 10);
+  if (!aVal || !bVal || bVal <= 0 || aVal < bVal) {
+    alert("Pastikan bilangan dibagi lebih besar atau sama dengan pembagi (dan pembagi > 0).");
+    return;
+  }
+  manualList.push({ a: aVal, b: bVal });
+  persistData();
+  document.getElementById("manual-a").value = "";
+  document.getElementById("manual-b").value = "";
+  startPractice(0, manualList.length - 1);
+}
+
+function removeManualItem(idx) {
+  manualList.splice(idx, 1);
+  persistData();
+  renderManualView();
+}
+
+function resumeLastProblem() {
+  startPractice(activeLevel, activeIndex);
+}
+
+function startPractice(lvId, idx) {
+  activeLevel = lvId;
+  activeIndex = idx;
+  switchView("practice");
+}
+
+function populateDropdowns() {
+  const selLv = document.getElementById("select-level");
+  selLv.innerHTML = `<option value="0">Soal Manual (${manualList.length})</option>` +
+    LEVEL_CONFIG.map(l => `<option value="${l.id}">${l.name}</option>`).join("");
+  selLv.value = activeLevel;
+
+  const list = activeLevel === 0 ? manualList : BANK[activeLevel];
+  const selPr = document.getElementById("select-problem");
+  selPr.innerHTML = list.map((p, i) => {
+    const check = completedSet.has(`${activeLevel}-${i}`) ? "&#10003; " : "";
+    return `<option value="${i}">${check}Soal ${i + 1}</option>`;
+  }).join("");
+  selPr.value = activeIndex;
+}
+
+function onLevelSelect(val) {
+  activeLevel = parseInt(val, 10);
+  activeIndex = 0;
+  if (activeLevel === 0 && manualList.length === 0) {
+    switchView("manual");
+    return;
+  }
+  populateDropdowns();
+  renderPracticeProblem();
+}
+
+function onProblemSelect(val) {
+  activeIndex = parseInt(val, 10);
+  renderPracticeProblem();
+}
+
+function buildDivisionEngine(a, b) {
+  const digits = String(a).split("").map(Number);
+  const n = digits.length;
+  const topQuotient = new Array(n).fill("");
+  const calcRows = [];
+  stepItems = [];
+  const explanations = [];
+
+  let currentVal = 0;
+  let hasStarted = false;
+  let stepCounter = 1;
+
+  for (let i = 0; i < n; i++) {
+    currentVal = currentVal * 10 + digits[i];
+    if (currentVal < b && !hasStarted && i < n - 1) continue;
+    hasStarted = true;
+
+    const q = Math.floor(currentVal / b);
+    const product = q * b;
+    const remainder = currentVal - product;
+
+    topQuotient[i] = q;
+    stepItems.push({ phase: "bagi", cellId: `q-${i}`, expected: String(q) });
+    explanations.push(`<b>${stepCounter++}. BAGI:</b> ${currentVal} &divide; ${b} = <b>${q}</b> (tulis ${q} di bagian atas).`);
+
+    const prodStr = String(product);
+    calcRows.push({ endCol: i, str: prodStr, kind: "mul" });
+    const mulIdx = calcRows.length - 1;
+    for (let k = 0; k < prodStr.length; k++) {
+      const col = i - prodStr.length + 1 + k;
+      stepItems.push({ phase: "kali", cellId: `c-${mulIdx}-${col}`, expected: prodStr[k] });
+    }
+    explanations.push(`<b>${stepCounter++}. KALI:</b> ${q} &times; ${b} = <b>${product}</b>.`);
+
+    let remStr = String(remainder);
+    let dropDigit = false;
+    if (i + 1 < n) {
+      remStr = (remainder === 0 ? "0" : String(remainder)) + String(digits[i + 1]);
+      dropDigit = true;
+    }
+
+    calcRows.push({ endCol: dropDigit ? i + 1 : i, str: remStr, kind: "rem" });
+    const remIdx = calcRows.length - 1;
+    const pureRemStr = String(remainder);
+    for (let k = 0; k < pureRemStr.length; k++) {
+      const col = i - pureRemStr.length + 1 + k;
+      stepItems.push({ phase: "kurang", cellId: `c-${remIdx}-${col}`, expected: pureRemStr[k] });
+    }
+    explanations.push(`<b>${stepCounter++}. KURANG:</b> ${currentVal} &minus; ${product} = <b>${remainder}</b>.`);
+
+    if (dropDigit) {
+      stepItems.push({ phase: "turun", cellId: `c-${remIdx}-${i + 1}`, expected: String(digits[i + 1]) });
+      explanations.push(`<b>${stepCounter++}. TURUNKAN:</b> Turunkan angka <b>${digits[i + 1]}</b> menjadi <b>${remainder * 10 + digits[i + 1]}</b>.`);
+    }
+    currentVal = remainder;
+  }
+
+  explanations.push(`<b>Hasil Akhir:</b> ${a} &divide; ${b} = <b>${Math.floor(a / b)}</b> (sisa <b>${a % b}</b>).`);
+  explainHtml = explanations.join("<br>");
+
+  // Render Table
+  const divStr = String(b);
+  let html = `<table class="pg-table"><tr>`;
+  for (let c = 0; c <= divStr.length; c++) html += `<td></td>`;
+  for (let i = 0; i < n; i++) {
+    if (topQuotient[i] !== "") {
+      html += `<td><span id="q-${i}" class="cell-box">?</span></td>`;
+    } else {
+      html += `<td></td>`;
+    }
+  }
+  html += `</tr><tr>`;
+  for (let c = 0; c < divStr.length; c++) html += `<td>${divStr[c]}</td>`;
+  html += `<td></td>`;
+  for (let i = 0; i < n; i++) {
+    const cls = i === 0 ? "pg-top pg-bracket" : "pg-top";
+    html += `<td class="${cls}">${digits[i]}</td>`;
+  }
+  html += `</tr>`;
+
+  calcRows.forEach((row, rIdx) => {
+    html += `<tr>`;
+    for (let c = 0; c < divStr.length; c++) {
+      html += (c === 0 && row.kind === "mul") ? `<td class="pg-minus">&minus;</td>` : `<td></td>`;
+    }
+    html += `<td></td>`;
+    const startCol = row.endCol - row.str.length + 1;
+    for (let i = 0; i < n; i++) {
+      const lineCls = (row.kind === "mul" && i >= startCol && i <= row.endCol) ? "pg-subline" : "";
+      if (i >= startCol && i <= row.endCol) {
+        html += `<td class="${lineCls}"><span id="c-${rIdx}-${i}" class="cell-box">?</span></td>`;
+      } else {
+        html += `<td></td>`;
+      }
+    }
+    html += `</tr>`;
+  });
+  html += `</table>`;
+  document.getElementById("porogapit-board").innerHTML = html;
+}
+
+function renderPracticeProblem() {
+  const list = activeLevel === 0 ? manualList : BANK[activeLevel];
+  const prob = list[activeIndex];
+  const lvInfo = LEVEL_CONFIG.find(l => l.id === activeLevel);
+
+  document.getElementById("meta-title").innerText = `Soal #${activeIndex + 1}: ${prob.a} ÷ ${prob.b}`;
+  document.getElementById("meta-desc").innerText = lvInfo ? lvInfo.desc : "Soal Manual Mandiri";
+
+  const done = getTotalCompleted();
+  document.getElementById("practice-progress-bar").innerText = `Selesai: ${done}/500 soal`;
+  document.getElementById("top-badge").innerText = `${done} / 500`;
+
+  document.getElementById("solve-panel").classList.remove("visible");
+  document.getElementById("explain-card").classList.remove("open");
+
+  stepCursor = 0;
+  buildDivisionEngine(prob.a, prob.b);
+  updateActiveHighlight();
+}
+
+function updateActiveHighlight() {
+  document.querySelectorAll(".pill").forEach(p => {
+    p.className = "pill";
+  });
+  document.querySelectorAll(".cell-box").forEach(c => c.classList.remove("active"));
+
+  if (stepCursor >= stepItems.length) {
+    completedSet.add(`${activeLevel}-${activeIndex}`);
+    persistData();
+    populateDropdowns();
+    const done = getTotalCompleted();
+    document.getElementById("practice-progress-bar").innerText = `Selesai: ${done}/500 soal`;
+    document.getElementById("top-badge").innerText = `${done} / 500`;
+    document.getElementById("explain-card").innerHTML = explainHtml;
+    document.getElementById("solve-panel").classList.add("visible");
+    return;
+  }
+
+  const current = stepItems[stepCursor];
+  const pillEl = document.getElementById("pill-" + current.phase);
+  if (pillEl) pillEl.classList.add("active-" + current.phase);
+
+  const cellEl = document.getElementById(current.cellId);
+  if (cellEl) {
+    cellEl.classList.add("active");
+    cellEl.innerText = "?";
+  }
+}
+
+function handleKeypad(digit) {
+  if (stepCursor >= stepItems.length) return;
+  const current = stepItems[stepCursor];
+  const cellEl = document.getElementById(current.cellId);
+
+  if (String(digit) === current.expected) {
+    cellEl.innerText = digit;
+    cellEl.classList.remove("active");
+    cellEl.classList.add("filled");
+    stepCursor++;
+    updateActiveHighlight();
+  } else {
+    cellEl.classList.add("error");
+    setTimeout(() => cellEl.classList.remove("error"), 280);
+  }
+}
+
+function undoLastStep() {
+  if (stepCursor <= 0) return;
+  document.getElementById("solve-panel").classList.remove("visible");
+  stepCursor--;
+  const prev = stepItems[stepCursor];
+  const cellEl = document.getElementById(prev.cellId);
+  if (cellEl) {
+    cellEl.classList.remove("filled");
+    cellEl.innerText = "?";
+  }
+  updateActiveHighlight();
+}
+
+function toggleExplainCard() {
+  document.getElementById("explain-card").classList.toggle("open");
+}
+
+function restartProblem() {
+  renderPracticeProblem();
+}
+
+function goNextProblem() {
+  const list = activeLevel === 0 ? manualList : BANK[activeLevel];
+  if (activeIndex + 1 < list.length) {
+    activeIndex++;
+    document.getElementById("select-problem").value = activeIndex;
+    renderPracticeProblem();
+  }
+}
+
+function goPrevProblem() {
+  if (activeIndex > 0) {
+    activeIndex--;
+    document.getElementById("select-problem").value = activeIndex;
+    renderPracticeProblem();
+  }
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+renderHomeView();
+</script>
+</body>
+</html>
